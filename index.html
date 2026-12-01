@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Colegio, Mis Decisiones — I.E. N.° 0148 "Maestro Víctor Raúl Haya de la Torre"</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #eef2f8;
+      --surface-elevated: #ffffff;
+      --ink: #132238;
+      --ink-muted: #4b5d76;
+      --border: #d5dfec;
+      --rojo: #b91c1c;
+      --rojo-dark: #8f1414;
+      --rojo-soft: rgba(185, 28, 28, 0.09);
+      --azul: #0f294a;
+      --azul-mid: #1e4273;
+      --azul-soft: rgba(15, 41, 74, 0.08);
+      --dorado: #c59b27;
+      --dorado-soft: rgba(197, 155, 39, 0.14);
+      --verde: #15803d;
+      --verde-soft: rgba(21, 128, 61, 0.11);
+      --ambar: #b45309;
+      --ambar-soft: rgba(180, 83, 9, 0.11);
+      --hl-yellow: rgba(250, 204, 21, 0.45);
+      --hl-green: rgba(74, 222, 128, 0.38);
+      --hl-blue: rgba(96, 165, 250, 0.38);
+      --font-scale: 1;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 8px 24px rgba(15, 41, 74, 0.07);
+      --shadow-lg: 0 18px 44px rgba(15, 41, 74, 0.14);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1622;
+      --surface: #162133;
+      --surface-alt: #1d2b42;
+      --surface-elevated: #22324d;
+      --ink: #e8eef7;
+      --ink-muted: #a7b7cf;
+      --border: #2c3e5c;
+      --rojo: #e04848;
+      --rojo-dark: #f06a6a;
+      --rojo-soft: rgba(224, 72, 72, 0.16);
+      --azul: #6fa3e8;
+      --azul-mid: #8cb8f2;
+      --azul-soft: rgba(111, 163, 232, 0.14);
+      --dorado: #e2b942;
+      --dorado-soft: rgba(226, 185, 66, 0.16);
+      --verde: #34c76b;
+      --verde-soft: rgba(52, 199, 107, 0.15);
+      --ambar: #f59e0b;
+      --ambar-soft: rgba(245, 158, 11, 0.15);
+      --hl-yellow: rgba(234, 179, 8, 0.34);
+      --hl-green: rgba(34, 197, 94, 0.30);
+      --hl-blue: rgba(59, 130, 246, 0.32);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.62;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    /* Top Institutional & Accessibility Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 41, 74, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .brand-mini-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-mini-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--azul);
+    }
+
+    .brand-mini-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .hud-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .hud-pill.stars { color: var(--dorado); background: var(--dorado-soft); border-color: rgba(197, 155, 39, 0.35); }
+    .hud-pill.points { color: var(--azul); background: var(--azul-soft); }
+
+    .tool-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon:hover { border-color: var(--azul); background: var(--azul-soft); }
+    .btn-icon[aria-pressed="true"] {
+      background: var(--azul);
+      color: #ffffff;
+      border-color: var(--azul);
+    }
+
+    /* Progress Strip */
+    .progress-strip {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1rem 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rojo), var(--dorado), var(--verde));
+      transition: width 0.35s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a66 60%, #7f1515 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+
+    .motto-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-title {
+      margin: 0 0 0.45rem;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .hero-sub {
+      margin: 0 0 0.85rem;
+      font-size: 1.02rem;
+      opacity: 0.94;
+    }
+
+    .hero-meta {
+      font-size: 0.84rem;
+      opacity: 0.88;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Form Elements */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--azul);
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--azul);
+      background: var(--surface);
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--rojo);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--rojo-dark); }
+
+    .btn-secondary {
+      background: var(--azul);
+      color: #ffffff;
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--azul-mid); }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--azul); background: var(--azul-soft); }
+
+    .btn-success {
+      background: var(--verde);
+      color: #ffffff;
+    }
+
+    .btn-sm { padding: 0.42rem 0.78rem; font-size: 0.82rem; }
+
+    /* Map / Chapters Grid */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--azul);
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .chapter-card:hover:not(.locked) {
+      transform: translateY(-2px);
+      border-color: var(--azul);
+    }
+
+    .chapter-card.completed {
+      border-color: var(--verde);
+    }
+
+    .chapter-card.locked {
+      opacity: 0.68;
+      background: var(--surface-alt);
+    }
+
+    .chapter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .chapter-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--azul-soft);
+      color: var(--azul);
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .status-done { background: var(--verde-soft); color: var(--verde); }
+    .status-open { background: var(--dorado-soft); color: var(--ambar); }
+    .status-lock { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .chapter-card h3 { margin: 0.25rem 0; font-size: 1.08rem; color: var(--ink); }
+    .chapter-card p { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+
+    /* Story & Scene Block */
+    .scene-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--rojo);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+    }
+
+    .scene-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--rojo);
+      margin-bottom: 0.3rem;
+    }
+
+    .mission-box {
+      background: var(--azul-soft);
+      border: 1px solid rgba(15, 41, 74, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+    }
+
+    .mission-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--azul);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Glossary Term */
+    .glossary-term {
+      background: var(--dorado-soft);
+      border-bottom: 2px dotted var(--dorado);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 0.05rem 0.28rem;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline;
+    }
+
+    .glossary-term:hover {
+      background: rgba(197, 155, 39, 0.28);
+    }
+
+    /* Highlighter Toolbar */
+    .highlighter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+    }
+
+    .hl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .hl-btn.active { outline: 2px solid var(--azul); }
+
+    .hl-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .hl-dot.yellow { background: #facc15; }
+    .hl-dot.green { background: #4ade80; }
+    .hl-dot.blue { background: #60a5fa; }
+
+    mark.hl-yellow { background: var(--hl-yellow); color: inherit; border-radius: 3px; padding: 0 2px; }
+    mark.hl-green { background: var(--hl-green); color: inherit; border-radius: 3px; padding: 0 2px; }
+    mark.hl-blue { background: var(--hl-blue); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+    /* Video Section */
+    .video-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .video-prompt {
+      background: var(--dorado-soft);
+      border-left: 4px solid var(--dorado);
+      padding: 0.75rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b1320;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin: 0.75rem 0;
+      border: 1px solid var(--border);
+    }
+
+    .video-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      text-align: center;
+      color: #ffffff;
+      background-color: rgba(11, 19, 32, 0.72);
+      background-blend-mode: multiply;
+    }
+
+    .video-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.65rem;
+    }
+
+    /* Activities */
+    .activity-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin: 1rem 0;
+    }
+
+    .activity-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--azul-soft);
+      color: var(--azul);
+      margin-bottom: 0.45rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--azul);
+      background: var(--azul-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--azul);
+      background: var(--azul-soft);
+      font-weight: 700;
+    }
+
+    .option-btn.correct {
+      border-color: var(--verde);
+      background: var(--verde-soft);
+      color: var(--verde);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--rojo);
+      background: var(--rojo-soft);
+      color: var(--rojo);
+    }
+
+    .feedback-box {
+      margin-top: 0.8rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.ok {
+      background: var(--verde-soft);
+      border: 1px solid rgba(21, 128, 61, 0.35);
+      color: var(--ink);
+    }
+    .feedback-box.retry {
+      background: var(--ambar-soft);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      color: var(--ink);
+    }
+
+    /* Order / Protocol Steps */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.6rem 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .order-arrows { display: flex; gap: 0.3rem; }
+
+    /* Comparison Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9rem 0;
+      font-size: 0.9rem;
+    }
+
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      background: var(--azul);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .compare-table tr:nth-child(even) td {
+      background: var(--surface-alt);
+    }
+
+    /* Badges / Achievements */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .badge-item {
+      padding: 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      opacity: 0.52;
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      background: var(--dorado-soft);
+      border-color: var(--dorado);
+    }
+
+    /* Chapter Nav Footer */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 18, 30, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 540px;
+      width: 100%;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-lg);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-head h3 { margin: 0; color: var(--azul); font-size: 1.2rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      z-index: 90;
+      background: var(--azul);
+      color: #ffffff;
+      padding: 0.75rem 1.05rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      max-width: 360px;
+    }
+
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    /* Diploma & Commitment Card */
+    .diploma-box {
+      border: 3px double var(--dorado);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .commitment-preview {
+      border: 2px solid var(--azul);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      background: var(--surface-alt);
+      margin-top: 1rem;
+    }
+
+    .notice-local {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.95rem;
+      margin-top: 1rem;
+    }
+
+    @media print {
+      .topbar, .progress-strip, .chapter-nav, .no-print, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      body { background: #ffffff; color: #000000; font-size: 12pt; }
+      .container { max-width: 100%; padding: 0; }
+      .diploma-box { border-color: #b5891d; box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ESCUDO SVG REUTILIZABLE (PLANTILLA OCULTA PARA CLONAR) -->
+  <template id="tpl-escudo">
+    <svg viewBox="0 0 220 262" width="96" height="114" role="img" aria-label="Escudo institucional de la I.E. N.° 0148 Maestro Víctor Raúl Haya de la Torre, San Juan de Lurigancho">
+      <defs>
+        <!-- Forma exterior del escudo clásico con borde superior curvo y punta central -->
+        <path id="shield-outline-path" d="M16 24 Q63 40 110 14 Q157 40 204 24 L204 146 C204 202 156 238 110 252 C64 238 16 202 16 146 Z" />
+        <clipPath id="shield-clip">
+          <use href="#shield-outline-path" />
+        </clipPath>
+        <!-- Arco superior para M.V.R.H.T -->
+        <path id="mvrht-arc" d="M54 88 Q110 73 166 88" />
+      </defs>
+
+      <g clip-path="url(#shield-clip)">
+        <!-- Fondo rojo vivo del cuerpo inferior -->
+        <rect x="0" y="0" width="220" height="262" fill="#dc2626" />
+
+        <!-- Franja superior (jefe) tricolor: rojo | blanco | rojo -->
+        <rect x="0" y="0" width="78" height="62" fill="#dc2626" />
+        <rect x="78" y="0" width="64" height="62" fill="#ffffff" />
+        <rect x="142" y="0" width="78" height="62" fill="#dc2626" />
+
+        <!-- Línea horizontal divisoria del jefe -->
+        <line x1="12" y1="62" x2="208" y2="62" stroke="#262626" stroke-width="5" />
+
+        <!-- Letras I E M en negro grueso -->
+        <text x="49" y="51" text-anchor="middle" fill="#262626" font-size="25" font-weight="900" font-family="Arial, Helvetica, sans-serif">I</text>
+        <text x="110" y="51" text-anchor="middle" fill="#262626" font-size="25" font-weight="900" font-family="Arial, Helvetica, sans-serif">E</text>
+        <text x="171" y="51" text-anchor="middle" fill="#262626" font-size="25" font-weight="900" font-family="Arial, Helvetica, sans-serif">M</text>
+
+        <!-- Texto arqueado M.V.R.H.T -->
+        <text fill="#262626" font-size="16.5" font-weight="900" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.8">
+          <textPath href="#mvrht-arc" startOffset="50%" text-anchor="middle">M.V.R.H.T</textPath>
+        </text>
+
+        <!-- Silueta del mapa del Perú en blanco puro con contorno negro fino -->
+        <path d="M111 94 L117 98 L119 106 L124 108 L127 104 L132 108 L131 116 L136 122 L132 132 L136 138 L143 141 L142 150 L148 156 L146 164 L152 170 L149 179 L142 184 L139 194 L132 199 L124 194 L115 186 L106 177 L99 166 L93 154 L86 142 L80 132 L76 123 L82 117 L87 119 L92 112 L100 108 L106 99 Z"
+              fill="#ffffff" stroke="#262626" stroke-width="2" stroke-linejoin="round" />
+
+        <!-- Números 1, 4, 8 en vertical diagonal dentro del mapa -->
+        <text x="97" y="135" text-anchor="middle" fill="#262626" font-size="21" font-weight="900" font-family="Arial, Helvetica, sans-serif">1</text>
+        <text x="111" y="159" text-anchor="middle" fill="#262626" font-size="21" font-weight="900" font-family="Arial, Helvetica, sans-serif">4</text>
+        <text x="126" y="183" text-anchor="middle" fill="#262626" font-size="21" font-weight="900" font-family="Arial, Helvetica, sans-serif">8</text>
+
+        <!-- Rama de laurel izquierda con hojas dentadas/festonadas -->
+        <g fill="#15803d" stroke="#262626" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M58 106 C46 120, 41 144, 48 168 C55 190, 74 206, 102 213 L130 219 L128 224 L99 218 C69 210, 49 192, 42 168 C35 143, 41 118, 58 106 Z" />
+          <!-- Hojas externas e internas izquierda -->
+          <path d="M54 114 Q42 112 43 122 Q48 122 52 120" />
+          <path d="M47 128 Q35 129 38 139 Q43 138 46 135" />
+          <path d="M43 144 Q32 147 36 157 Q41 155 44 151" />
+          <path d="M43 161 Q34 166 40 175 Q44 172 46 167" />
+          <path d="M49 177 Q42 184 50 192 Q53 188 54 183" />
+          <path d="M60 192 Q56 200 66 206 Q68 201 67 196" />
+          <path d="M75 204 Q74 212 85 215 Q85 210 83 206" />
+          <path d="M58 117 Q66 121 63 130 Q58 128 55 124" />
+          <path d="M53 132 Q62 137 58 146 Q53 143 51 139" />
+          <path d="M51 148 Q61 154 57 162 Q52 159 50 155" />
+          <path d="M54 164 Q64 169 62 178 Q57 175 54 171" />
+          <path d="M63 179 Q73 183 72 192 Q67 190 64 186" />
+          <path d="M76 192 Q86 195 87 203 Q82 202 78 198" />
+        </g>
+
+        <!-- Rama de laurel derecha con hojas dentadas/festonadas -->
+        <g fill="#15803d" stroke="#262626" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M162 106 C174 120, 179 144, 172 168 C165 190, 146 206, 118 213 L90 219 L92 224 L121 218 C151 210, 171 192, 178 168 C185 143, 179 118, 162 106 Z" />
+          <!-- Hojas externas e internas derecha -->
+          <path d="M166 114 Q178 112 177 122 Q172 122 168 120" />
+          <path d="M173 128 Q185 129 182 139 Q177 138 174 135" />
+          <path d="M177 144 Q188 147 184 157 Q179 155 176 151" />
+          <path d="M177 161 Q186 166 180 175 Q176 172 174 167" />
+          <path d="M171 177 Q178 184 170 192 Q167 188 166 183" />
+          <path d="M160 192 Q164 200 154 206 Q152 201 153 196" />
+          <path d="M145 204 Q146 212 135 215 Q135 210 137 206" />
+          <path d="M162 117 Q154 121 157 130 Q162 128 165 124" />
+          <path d="M167 132 Q158 137 162 146 Q167 143 169 139" />
+          <path d="M169 148 Q159 154 163 162 Q168 159 170 155" />
+          <path d="M166 164 Q156 169 158 178 Q163 175 166 171" />
+          <path d="M157 179 Q147 183 148 192 Q153 190 156 186" />
+          <path d="M144 192 Q134 195 133 203 Q138 202 142 198" />
+        </g>
+
+        <!-- Siglas SJL en blanco grueso en la punta inferior -->
+        <text x="110" y="241" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900" font-family="Arial, Helvetica, sans-serif" letter-spacing="1">SJL</text>
+      </g>
+
+      <!-- Contorno exterior grueso oscuro del escudo -->
+      <use href="#shield-outline-path" fill="none" stroke="#262626" stroke-width="5.5" stroke-linejoin="round" />
+    </svg>
+  </template>
+
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN Y ACCESIBILIDAD -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-mini" id="btnHomeBrand" type="button" title="Ir al mapa de la aventura">
+        <span id="headerEscudoSlot"></span>
+        <span class="brand-mini-text">
+          <span class="brand-mini-title">I.E. N.° 0148 "Maestro Víctor Raúl Haya de la Torre"</span>
+          <span class="brand-mini-sub">4.º Secundaria · AIP S.J.L. · 2026 · "SER EL MEJOR, ES LO PRIMERO"</span>
+        </span>
+      </button>
+
+      <div class="hud-pills" aria-label="Indicadores de avance">
+        <span class="hud-pill" id="hudStudent">Invitado/a</span>
+        <span class="hud-pill stars" title="Estrellas acumuladas">⭐ <span id="hudStars">0</span></span>
+        <span class="hud-pill points" title="Puntos acumulados">🏆 <span id="hudPoints">0</span> pts</span>
+        <span class="hud-pill" title="Capítulos completados">📘 <span id="hudChapters">0</span>/4</span>
+      </div>
+
+      <div class="tool-controls" role="group" aria-label="Controles de lectura y accesibilidad">
+        <button class="btn-icon" id="btnFontDec" type="button" title="Disminuir tamaño de letra">A−</button>
+        <button class="btn-icon" id="btnFontReset" type="button" title="Restablecer tamaño de letra">A</button>
+        <button class="btn-icon" id="btnFontInc" type="button" title="Aumentar tamaño de letra">A+</button>
+        <button class="btn-icon" id="btnTheme" type="button" title="Cambiar entre modo claro y oscuro" aria-pressed="false">🌙</button>
+        <button class="btn-icon" id="btnSound" type="button" title="Activar o desactivar sonidos" aria-pressed="true">🔊</button>
+        <button class="btn-icon" id="btnOpenGlossary" type="button" title="Abrir glosario de convivencia">📖 Glosario</button>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <span id="progressLabel">Progreso general: 0%</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <span id="currentLocationLabel">Inicio</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PANTALLA 1: BIENVENIDA E IDENTIFICACIÓN -->
+    <section id="screen-welcome" class="screen active" aria-labelledby="welcomeTitle">
+      <div class="hero-banner">
+        <div class="hero-grid">
+          <div id="welcomeEscudoSlot"></div>
+          <div>
+            <div class="motto-badge">FRANJA INSTITUCIONAL: "SER EL MEJOR, ES LO PRIMERO"</div>
+            <h1 class="hero-title" id="welcomeTitle">«MI COLEGIO, MIS DECISIONES: EL CAMINO HACIA UNA CONVIVENCIA RESPONSABLE»</h1>
+            <p class="hero-sub">"Cada decisión que tomas construye el ambiente en el que todos aprendemos".</p>
+            <div class="hero-meta">
+              <span>🏫 I.E. N.° 0148 "Maestro Víctor Raúl Haya de la Torre"</span>
+              <span>📍 S.J.L. – Aula de Innovación Pedagógica (AIP)</span>
+              <span>👩‍🏫 Docente: Erika Malaver Dionicio · 4.º Secundaria · 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Identificación del estudiante</h2>
+        <p>Ingresa tus datos para personalizar tu aventura de Tutoría y Convivencia Escolar, registrar tus logros y generar tu diploma al finalizar.</p>
+
+        <form id="studentForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="inpNombres">Nombres *</label>
+              <input type="text" id="inpNombres" placeholder="Ej. Camila Andrea" required />
+            </div>
+            <div class="field">
+              <label for="inpApellidos">Apellidos *</label>
+              <input type="text" id="inpApellidos" placeholder="Ej. Quispe Huamán" required />
+            </div>
+            <div class="field">
+              <label for="inpGradoSec">Grado y sección</label>
+              <input type="text" id="inpGradoSec" value="4.º de secundaria" placeholder="Ej. 4.º de secundaria - A" />
+            </div>
+          </div>
+          <p id="formError" style="color: var(--rojo); font-weight: 700; margin: 0.4rem 0 0.8rem; display: none;"></p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            <button type="submit" class="btn btn-primary">Comenzar la aventura →</button>
+            <button type="button" class="btn btn-outline" id="btnContinueSaved" style="display: none;">Continuar donde quedé</button>
+          </div>
+        </form>
+
+        <div class="notice-local">
+          🔒 <strong>Privacidad y guardado local:</strong> Tu nombre, progreso, estrellas, puntaje y compromiso final se guardan únicamente en este navegador (<code>localStorage</code>) y <strong>no se envían automáticamente</strong> a la docente. Si compartes equipo en el AIP, puedes usar "Reiniciar experiencia" al terminar.
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: MAPA DE LA AVENTURA -->
+    <section id="screen-map" class="screen" aria-labelledby="mapTitle">
+      <div class="card" style="background: var(--azul-soft); border-color: rgba(15, 41, 74, 0.25);">
+        <h2 id="mapTitle" style="margin: 0 0 0.35rem; color: var(--azul); font-size: 1.35rem;">
+          ¡Bienvenido/a, <span id="greetName">estudiante</span>! Hoy descubrirás que tus decisiones pueden cambiar la convivencia de tu colegio.
+        </h2>
+        <p style="margin: 0; font-size: 0.94rem;">
+          Completa los <strong>4 capítulos</strong> interactivos y redacta tu <strong>Compromiso Personal</strong> para generar tu diploma de 4.º de secundaria.
+        </p>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Mapa de los 4 capítulos</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <button type="button" class="btn btn-success btn-sm" id="btnGoCommitment" disabled>✍️ Mi Compromiso y Diploma</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnResetAll">🔄 Reiniciar experiencia</button>
+        </div>
+      </div>
+
+      <div class="chapters-grid" id="chaptersGrid"></div>
+
+      <div class="card">
+        <h3 style="margin: 0 0 0.35rem; color: var(--azul);">🏅 Logros de convivencia</h3>
+        <p style="margin: 0 0 0.5rem; font-size: 0.88rem; color: var(--ink-muted);">Desbloquea las 4 insignias reflexionando y tomando decisiones responsables.</p>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: CAPÍTULO INTERACTIVO -->
+    <section id="screen-chapter" class="screen" aria-live="polite">
+      <div class="card" id="chapterContent"></div>
+    </section>
+
+    <!-- PANTALLA 4: COMPROMISO PERSONAL Y DIPLOMA -->
+    <section id="screen-commitment" class="screen" aria-labelledby="commitmentTitle">
+      <div class="card no-print">
+        <div class="activity-tag">Cierre formativo · Capítulo 4 y Reconocimiento</div>
+        <h2 id="commitmentTitle" class="section-title" style="margin-bottom: 0.35rem;">MI COMPROMISO PARA CONVIVIR MEJOR</h2>
+        <p>La convivencia no depende solo del docente o de la dirección: también se construye con tu responsabilidad diaria, el acompañamiento de tu familia y el respeto a toda la comunidad de la I.E. 0148.</p>
+
+        <form id="commitmentForm">
+          <div class="field" style="margin-bottom: 0.85rem;">
+            <label for="cNorma">1. Una norma que me comprometo a respetar</label>
+            <input type="text" id="cNorma" placeholder="Ej. Llegar puntual y cuidar el aula y los equipos del AIP" required />
+          </div>
+          <div class="field" style="margin-bottom: 0.85rem;">
+            <label for="cConducta">2. Una conducta que debo mejorar</label>
+            <input type="text" id="cConducta" placeholder="Ej. Evitar distraerme con el celular o responder con impulsividad" required />
+          </div>
+          <div class="field" style="margin-bottom: 0.85rem;">
+            <label for="cAccion">3. Una acción que realizaré para evitar conflictos</label>
+            <input type="text" id="cAccion" placeholder="Ej. Dialogar con calma y buscar acuerdos antes de discutir" required />
+          </div>
+          <div class="field" style="margin-bottom: 0.85rem;">
+            <label for="cViolencia">4. ¿Qué haré si observo una situación de violencia o maltrato?</label>
+            <textarea id="cViolencia" placeholder="Ej. No difundir ni burlarme; apoyar a quien sufre el maltrato y comunicarlo de inmediato a mi tutora, auxiliar o dirección." required></textarea>
+          </div>
+          <div class="field" style="margin-bottom: 0.85rem;">
+            <label for="cReparar">5. ¿Cómo repararé mis errores cuando afecte a otra persona?</label>
+            <textarea id="cReparar" placeholder="Ej. Reconocer mi error, pedir disculpas sinceras y asumir la medida o acción reparadora que corresponda." required></textarea>
+          </div>
+          <div class="field" style="margin-bottom: 1rem;">
+            <label for="cFrase">6. Mi compromiso personal, escrito en una frase</label>
+            <input type="text" id="cFrase" placeholder="Ej. Decido actuar con respeto y responsabilidad para que nuestro salón sea un lugar seguro." required />
+          </div>
+
+          <p id="commitmentError" style="color: var(--rojo); font-weight: 700; display: none; margin-bottom: 0.75rem;"></p>
+          <button type="submit" class="btn btn-primary">Guardar compromiso y generar diploma</button>
+        </form>
+
+        <div id="commitmentCardPreview" class="commitment-preview" style="display: none;"></div>
+      </div>
+
+      <!-- DIPLOMA FINAL -->
+      <div id="diplomaSection" class="diploma-box" style="display: none;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <span id="diplomaEscudoSlot"></span>
+            <div>
+              <div style="font-size: 0.8rem; font-weight: 800; color: var(--rojo); letter-spacing: 0.04em;">I.E. N.° 0148 "MAESTRO VÍCTOR RAÚL HAYA DE LA TORRE" · S.J.L.</div>
+              <h2 style="margin: 0.2rem 0; font-size: 1.55rem; color: var(--azul);">CONVIVIR TAMBIÉN ES APRENDER</h2>
+              <div style="font-size: 0.86rem; color: var(--ink-muted);">«Mi Colegio, Mis Decisiones: El Camino Hacia una Convivencia Responsable»</div>
+            </div>
+          </div>
+          <div style="text-align: right; font-size: 0.85rem;">
+            <div><strong>Fecha:</strong> <span id="dipFecha"></span></div>
+            <div><strong>Año:</strong> 2026</div>
+          </div>
+        </div>
+
+        <p style="margin: 1.15rem 0 0.5rem;">Se otorga el presente reconocimiento a:</p>
+        <div style="font-size: 1.45rem; font-weight: 900; color: var(--rojo); margin-bottom: 0.35rem;" id="dipStudentName"></div>
+        <div style="font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 1rem;">
+          <strong>Grado y sección:</strong> <span id="dipGrade"></span> · <strong>Docente:</strong> Erika Malaver Dionicio · <strong>Área:</strong> Tutoría y Convivencia Escolar
+        </div>
+
+        <p>Por haber participado activamente en la aventura formativa, reflexionando sobre las normas de convivencia, los tipos de faltas, las medidas correctivas y sancionadoras, la prevención de riesgos y la toma de decisiones responsables.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0;">
+          <div class="hud-pill" style="justify-content: center; padding: 0.6rem;">📘 Capítulos completados: <strong id="dipChapters">0/4</strong></div>
+          <div class="hud-pill stars" style="justify-content: center; padding: 0.6rem;">⭐ Estrellas obtenidas: <strong id="dipStars">0</strong></div>
+          <div class="hud-pill points" style="justify-content: center; padding: 0.6rem;">🏆 Puntaje total: <strong id="dipPoints">0</strong></div>
+        </div>
+
+        <div style="background: var(--surface-alt); border-left: 4px solid var(--azul); padding: 0.9rem 1.1rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0;">
+          <div style="font-weight: 800; font-size: 0.82rem; color: var(--azul); text-transform: uppercase; margin-bottom: 0.25rem;">Compromiso personal de convivencia</div>
+          <div id="dipCommitmentText" style="font-size: 0.92rem;"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px dashed var(--border);">
+          <div style="font-weight: 800; color: var(--rojo); font-size: 0.92rem;">"SER EL MEJOR, ES LO PRIMERO"</div>
+          <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" class="btn btn-secondary" id="btnPrintDiploma">🖨️ Imprimir / Guardar como PDF</button>
+            <button type="button" class="btn btn-outline" id="btnBackMapFromDiploma">← Volver al mapa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE GLOSARIO CON AUDIO TTS -->
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="glTitle">Concepto</h3>
+        <button type="button" class="btn-icon" id="btnCloseGlossary" aria-label="Cerrar glosario">✕</button>
+      </div>
+      <div id="glSelectorWrap" style="margin-bottom: 0.85rem;">
+        <label for="glSelect" style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 0.25rem;">Explorar términos clave de convivencia:</label>
+        <select id="glSelect" style="width: 100%; padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface-alt);"></select>
+      </div>
+      <p style="margin: 0.4rem 0;"><strong>Definición sencilla:</strong> <span id="glDef"></span></p>
+      <p style="margin: 0.5rem 0;"><strong>En el contexto escolar:</strong> <span id="glContext"></span></p>
+      <div style="background: var(--surface-alt); padding: 0.7rem 0.9rem; border-radius: var(--radius-sm); margin: 0.65rem 0; font-size: 0.9rem;">
+        <strong>Ejemplo en el colegio:</strong> <span id="glExample"></span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnSpeakGlossary">🔊 Escuchar definición</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnStopSpeak">⏹ Detener audio</button>
+      </div>
+      <p id="glTtsNote" style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.5rem;"></p>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIONES -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "ie0148_convivencia_4sec_2026_4cap_v2";
+
+      // ============================================================
+      // GLOSARIO INSTITUCIONAL (CON AUDIO TTS)
+      // ============================================================
+      const GLOSSARY = {
+        "Convivencia escolar": {
+          def: "La forma cotidiana en que estudiantes, docentes, directivos, auxiliares y familias se relacionan dentro de la institución educativa.",
+          ctx: "Se construye mediante el respeto mutuo, el diálogo, el cumplimiento de normas y el cuidado de los espacios comunes.",
+          ex: "Escuchar con atención cuando un compañero opina en clase y mantener limpia el Aula de Innovación Pedagógica."
+        },
+        "Disciplina": {
+          def: "La capacidad de orientar la propia conducta hacia el respeto, la organización y el aprendizaje compartido.",
+          ctx: "En la perspectiva formativa de la I.E. 0148, la disciplina no se reduce al castigo por miedo, sino que ayuda a asumir responsabilidades.",
+          ex: "Entregar las tareas a tiempo y seguir las indicaciones del docente durante una actividad grupal."
+        },
+        "Norma": {
+          def: "Regla o acuerdo que orienta lo que se puede o no hacer para proteger los derechos y el bienestar de todos.",
+          ctx: "Permite que las clases se desarrollen con orden, seguridad y respeto mutuo.",
+          ex: "No usar el celular sin autorización durante la sesión de aprendizaje."
+        },
+        "Falta": {
+          def: "Acción u omisión de un estudiante que altera la convivencia, incumple normas o afecta derechos o bienes de la comunidad educativa.",
+          ctx: "Se analiza considerando las circunstancias, la intencionalidad, el daño causado y los procedimientos establecidos.",
+          ex: "Incumplir reiteradamente una norma del aula o dañar un material escolar."
+        },
+        "Falta leve": {
+          def: "Incumplimiento cotidiano o conducta inadecuada de menor gravedad que afecta el orden o los hábitos escolares sin generar daño grave.",
+          ctx: "Suele abordarse con acciones formativas y orientación oportuna para corregir el hábito a tiempo.",
+          ex: "Llegar tarde sin justificación o descuidar el orden de los materiales de trabajo."
+        },
+        "Falta grave": {
+          def: "Conducta que afecta de manera significativa la convivencia, el respeto, la seguridad o los bienes de otras personas o de la institución.",
+          ctx: "Requiere intervención formal, registro, comunicación y medidas acordes con las disposiciones institucionales.",
+          ex: "Agredir verbal o físicamente a un compañero, dañar instalaciones o poner en riesgo la seguridad en el aula."
+        },
+        "Falta muy grave": {
+          def: "Conducta de extrema gravedad que vulnera gravemente la integridad, seguridad, dignidad o derechos de los miembros de la comunidad escolar.",
+          ctx: "Exige actuación inmediata, protección de la persona afectada, comunicación a la familia y aplicación de protocolos correspondientes.",
+          ex: "Situaciones de violencia, acoso, bullying, ciberbullying, amenazas, robo o vulneración de la intimidad."
+        },
+        "Nota de conducta": {
+          def: "Apreciación o registro institucional vinculado al comportamiento y cumplimiento de responsabilidades del estudiante.",
+          ctx: "Refleja el proceso formativo y el respeto a las normas de convivencia a lo largo del periodo escolar.",
+          ex: "Revisar de forma reflexiva cómo nuestras actitudes diarias influyen en nuestro desempeño y convivencia."
+        },
+        "Medida correctiva": {
+          def: "Acción formativa orientada a modificar una conducta inadecuada, promover la reflexión, reparar el daño y favorecer el aprendizaje.",
+          ctx: "Busca que el estudiante comprenda el impacto de su acto y asuma su responsabilidad sin ser humillado.",
+          ex: "Dialogar sobre lo ocurrido, pedir disculpas y reparar o limpiar el espacio afectado."
+        },
+        "Medida sancionadora": {
+          def: "Consecuencia formal establecida por la institución ante determinadas faltas, siguiendo sus normas y procedimientos.",
+          ctx: "Se diferencia de la medida correctiva porque constituye una disposición formal de la institución frente a faltas establecidas.",
+          ex: "La aplicación de una sanción formal prevista en las normas institucionales tras seguir el procedimiento correspondiente."
+        },
+        "Responsabilidad": {
+          def: "Capacidad de responder por las propias decisiones, palabras y acciones, y de asumir sus consecuencias.",
+          ctx: "Es un pilar de la autonomía en cuarto de secundaria.",
+          ex: "Aceptar cuando nos equivocamos y actuar para remediar el problema en lugar de culpar a otros."
+        },
+        "Reincidencia": {
+          def: "Repetir una conducta o falta después de haber sido advertido, orientado o atendido previamente por una situación similar.",
+          ctx: "Indica que el hábito o la conducta no ha cambiado y suele requerir mayor seguimiento y participación familiar.",
+          ex: "Volver a llegar tarde o interrumpir las clases pese a haber conversado sobre ello varias veces."
+        },
+        "Reparación del daño": {
+          def: "Acción concreta para restaurar, enmendar o compensar el perjuicio causado a una persona, a un grupo o a un bien común.",
+          ctx: "Conecta la conducta con la empatía y la justicia restaurativa.",
+          ex: "Reponer o arreglar un material dañado o restablecer el respeto tras una ofensa."
+        },
+        "Protocolo": {
+          def: "Secuencia ordenada de pasos que sigue la institución para atender, registrar, comunicar y dar seguimiento a un incidente.",
+          ctx: "Garantiza una actuación clara, ordenada, justa y protectora para todos.",
+          ex: "Identificar el hecho, registrarlo, comunicar a quienes corresponda, aplicar el procedimiento y hacer seguimiento."
+        },
+        "Integridad": {
+          def: "Estado de bienestar físico, emocional y moral de una persona, así como la coherencia entre valores y acciones.",
+          ctx: "Proteger la integridad de cada estudiante es prioridad absoluta en la vida escolar.",
+          ex: "Cuidar que nadie sufra maltrato físico, burlas humillantes o exposición indebida en redes sociales."
+        },
+        "Prevención": {
+          def: "Conjunto de acciones anticipadas para evitar conflictos, riesgos o conductas perjudiciales antes de que ocurran.",
+          ctx: "Se fortalece con acuerdos claros, diálogo, empatía y comunicación oportuna.",
+          ex: "Conversar a tiempo sobre el uso responsable de celulares y redes antes de que surja un conflicto."
+        },
+        "Riesgo": {
+          def: "Situación o condición que puede generar un daño o afectar la seguridad y el bienestar de los estudiantes.",
+          ctx: "Reconocer el riesgo a tiempo permite pedir ayuda y actuar con responsabilidad.",
+          ex: "Compartir fotos o datos de compañeros sin permiso en grupos de mensajería."
+        },
+        "Compromiso": {
+          def: "Decisión personal y consciente de cumplir un propósito o acuerdo asumido libremente.",
+          ctx: "Transforma la reflexión en acciones concretas en el aula, en casa y en la comunidad.",
+          ex: "Cumplir cada día la norma elegida y avisar a un adulto responsable si presencio un maltrato."
+        },
+        "Autoridad": {
+          def: "Función orientadora y legítima ejercida por docentes y directivos para guiar, proteger y mantener el orden educativo.",
+          ctx: "En el ámbito escolar, la autoridad es formativa y busca el bien común de los estudiantes.",
+          ex: "Seguir las indicaciones del docente para garantizar que todos puedan trabajar en paz."
+        },
+        "Respeto": {
+          def: "Reconocimiento del valor, la dignidad y los derechos de cada persona.",
+          ctx: "Es la base de toda convivencia democrática en el colegio.",
+          ex: "Tratar con cortesía a compañeros, docentes, auxiliares, personal administrativo y familias."
+        }
+      };
+
+      // ============================================================
+      // 4 CAPÍTULOS INTERACTIVOS OPTIMIZADOS
+      // ============================================================
+      const CHAPTERS = [
+        {
+          num: 1,
+          title: "Nuevas normas, nuevos compromisos",
+          topic: "Normas de convivencia de la I.E. 0148, deberes, restricciones y responsabilidades",
+          badgeName: "🏅 Guardián del respeto",
+          badgeDesc: "Reconoces las normas de convivencia, deberes y responsabilidades que protegen el aprendizaje de todos.",
+          scene: "Es lunes en la I.E. N.° 0148 en San Juan de Lurigancho. En 4.º de secundaria comienza una nueva semana: algunos llegan con el tiempo justo, otros sacan el celular en plena indicación y un grupo prepara su exposición en el Aula de Innovación Pedagógica (AIP).",
+          problem: "Cuando no respetamos los acuerdos básicos de puntualidad, presentación personal, uso de dispositivos o cuidado de espacios, afectamos el derecho de todos a aprender.",
+          mission: "Comprende el sentido de las nuevas normas de convivencia, tus deberes y restricciones cotidianas, y asume decisiones responsables.",
+          videoId: "v1",
+          bodyHtml: `
+            <p>La <span class="glossary-term" data-term="Convivencia escolar">convivencia escolar</span> en la I.E. N.° 0148 se sostiene sobre el <span class="glossary-term" data-term="Respeto">respeto</span> mutuo entre estudiantes, docentes, auxiliares, personal administrativo y familias. Cada <span class="glossary-term" data-term="Norma">norma</span> protege derechos y garantiza un ambiente seguro para aprender.</p>
+            <p>La <span class="glossary-term" data-term="Disciplina">disciplina</span> no significa obedecer solo por miedo, sino reconocer la <span class="glossary-term" data-term="Autoridad">autoridad</span> formativa y ejercer nuestra <span class="glossary-term" data-term="Responsabilidad">responsabilidad</span> diaria:</p>
+            <ul style="margin: 0.45rem 0 0.75rem; padding-left: 1.35rem;">
+              <li><strong>Deberes cotidianos:</strong> asistir con puntualidad, cuidar la presentación personal y traer los materiales de trabajo.</li>
+              <li><strong>Restricciones formativas:</strong> evitar el uso de celulares o dispositivos tecnológicos sin autorización durante las clases y no interrumpir el desarrollo de las sesiones.</li>
+              <li><strong>Cuidado del entorno:</strong> mantener limpias y ordenadas las aulas, mobiliario y equipos del AIP.</li>
+            </ul>
+          `,
+          activities: [
+            {
+              id: "c1_a1",
+              type: "Normas y deberes",
+              prompt: "1. Durante una actividad en el AIP, un estudiante revisa mensajes en su celular sin permiso mientras el docente explica la consigna. ¿Qué norma o restricción está incumpliendo?",
+              options: [
+                { text: "La restricción de usar dispositivos tecnológicos sin autorización durante clase, afectando su atención y el orden.", correct: true },
+                { text: "Ninguna, porque cada estudiante decide cuándo atender o usar su teléfono en clase.", correct: false },
+                { text: "Solo una recomendación opcional sin relación con la convivencia.", correct: false }
+              ],
+              okMsg: "¡Buena decisión! Respetar las restricciones sobre el uso de celulares protege la concentración y el aprendizaje de todo el salón.",
+              retryMsg: "Recuerda que en clase el uso de dispositivos tecnológicos requiere autorización para no interrumpir el aprendizaje. Inténtalo de nuevo."
+            },
+            {
+              id: "c1_a2",
+              type: "Sentido de las normas",
+              prompt: "2. ¿Para qué existen las nuevas normas de convivencia y deberes en 4.º de secundaria?",
+              options: [
+                { text: "Para proteger los derechos de todos, organizar la convivencia y favorecer el aprendizaje.", correct: true },
+                { text: "Para aplicar castigos arbitrarios sin propósito formativo.", correct: false },
+                { text: "Para evitar que los estudiantes participen u opinen.", correct: false }
+              ],
+              okMsg: "¡Correcto! Las normas equilibran derechos y deberes para que todos convivan con respeto y seguridad.",
+              retryMsg: "Piensa en el propósito formativo de las normas: cuidar derechos y asegurar el aprendizaje común. Vuelve a intentarlo."
+            },
+            {
+              id: "c1_a3",
+              type: "Dilema cotidiano",
+              prompt: "3. Tu equipo terminó un trabajo con papeles y materiales sobre la mesa antes del cambio de hora. ¿Qué acción demuestra responsabilidad?",
+              options: [
+                { text: "Dejar el espacio limpio y ordenado antes de salir, cuidando el aula para el siguiente grupo.", correct: true },
+                { text: "Salir rápido dejando los restos porque otro compañero los recogerá.", correct: false },
+                { text: "Pasar los papeles a la carpeta vecina.", correct: false }
+              ],
+              okMsg: "¡Excelente! Cuidar los espacios compartidos refleja compromiso con tu comunidad escolar.",
+              retryMsg: "Reflexiona sobre cómo afecta al siguiente grupo encontrar el aula desordenada. Elige la opción responsable."
+            }
+          ],
+          reflections: [
+            "¿Por qué una norma puede proteger incluso a un estudiante que inicialmente no está de acuerdo con ella?",
+            "¿Qué deber o acuerdo cotidiano te ayuda más a mantener un buen clima en tu aula?"
+          ]
+        },
+        {
+          num: 2,
+          title: "¿Qué tipo de falta he cometido?",
+          topic: "Clasificación de faltas leves, graves y muy graves según la guía institucional",
+          badgeName: "🏅 Analista de convivencia",
+          badgeDesc: "Diferencias con criterio las faltas leves, graves y muy graves y actúas para prevenir riesgos.",
+          scene: "En el colegio ocurren situaciones muy distintas: un estudiante llega tarde sin justificación; otro empuja a un compañero cerca de las escaleras y daña un material; y en un chat se difunde sin permiso una foto ofensiva junto con amenazas.",
+          problem: "No todas las conductas tienen el mismo impacto: confundir un descuido cotidiano con una agresión o con un hecho de violencia impide actuar a tiempo y proteger a quienes están en riesgo.",
+          mission: "Diferencia las faltas leves, graves y muy graves según la guía de la I.E. 0148 y reconoce cómo actuar de forma protectora.",
+          videoId: "v2",
+          bodyHtml: `
+            <p>De acuerdo con la Guía de Convivencia Escolar de la I.E. 0148, una <span class="glossary-term" data-term="Falta">falta</span> se analiza considerando su impacto en las personas, la seguridad y el aprendizaje:</p>
+            <table class="compare-table" aria-label="Clasificación de faltas escolares">
+              <thead>
+                <tr>
+                  <th>Tipo de falta</th>
+                  <th>Características y ejemplos escolares</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="glossary-term" data-term="Falta leve">Falta leve</span></strong></td>
+                  <td>Incumplimientos cotidianos o hábitos que alteran el orden sin daño grave: llegar tarde sin justificación, descuidar materiales o presentación personal, o distraer brevemente la clase.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="glossary-term" data-term="Falta grave">Falta grave</span></strong></td>
+                  <td>Conductas que afectan significativamente el respeto, la seguridad o los bienes: agresión física o psicológica, incumplir normas de seguridad poniendo en <span class="glossary-term" data-term="Riesgo">riesgo</span> a otros, daño a instalaciones o uso inadecuado de tecnología.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="glossary-term" data-term="Falta muy grave">Falta muy grave</span></strong></td>
+                  <td>Hechos que vulneran gravemente la <span class="glossary-term" data-term="Integridad">integridad</span>, dignidad o seguridad: violencia y odio, bullying, ciberbullying, acoso o violencia sexual, amenazas, extorsión, robo, fraude o falsificación, vulneración de la intimidad o suplantación de identidad.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>La <span class="glossary-term" data-term="Prevención">prevención</span> exige no normalizar el maltrato, no difundir contenido dañino y comunicar de inmediato a un adulto responsable.</p>
+          `,
+          activities: [
+            {
+              id: "c2_a1",
+              type: "Clasificación de situación",
+              prompt: "1. Un estudiante llega tarde sin justificación y olvida su cuaderno de trabajo, afectando su inicio de clase sin agredir a nadie. ¿Cómo se clasifica según la guía institucional?",
+              options: [
+                { text: "Falta leve, pues es un incumplimiento cotidiano de hábitos y puntualidad.", correct: true },
+                { text: "Falta muy grave de tolerancia cero.", correct: false },
+                { text: "No requiere ninguna reflexión ni mejora de hábitos.", correct: false }
+              ],
+              okMsg: "¡Correcto! Los incumplimientos cotidianos de puntualidad o materiales corresponden a faltas leves y se orientan para mejorar el hábito.",
+              retryMsg: "Revisa el cuadro comparativo: distingue entre un incumplimiento cotidiano de hábitos y una agresión o vulneración grave."
+            },
+            {
+              id: "c2_a2",
+              type: "Análisis de daño y riesgo",
+              prompt: "2. Un compañero empuja bruscamente a otro cerca de las escaleras y rompe intencionalmente un equipo del aula. ¿Por qué corresponde a una falta grave?",
+              options: [
+                { text: "Porque implica agresión física, pone en riesgo la seguridad de otros y daña bienes institucionales.", correct: true },
+                { text: "Porque solo es una broma sin consecuencias.", correct: false },
+                { text: "Porque únicamente afecta el horario de salida.", correct: false }
+              ],
+              okMsg: "¡Muy bien! Cuando hay agresión, riesgo para la seguridad o daño a bienes, la conducta afecta seriamente la convivencia.",
+              retryMsg: "Analiza a quién afecta y el riesgo generado: empujar en zonas de tránsito y dañar bienes vulnera la seguridad y el respeto."
+            },
+            {
+              id: "c2_a3",
+              type: "Actuación protectora",
+              prompt: "3. En un grupo de mensajería circulan fotos privadas de una compañera sin permiso con burlas y amenazas. ¿Cuál es la decisión responsable?",
+              options: [
+                { text: "Reconocer que es una falta muy grave (ciberbullying y vulneración de la intimidad), no reenviar y avisar de inmediato a un adulto responsable.", correct: true },
+                { text: "Reenviar la captura a otros salones para comentar lo que pasa.", correct: false },
+                { text: "Callar y reírse para no quedar mal con el grupo.", correct: false }
+              ],
+              okMsg: "¡Excelente criterio! Rechazar la complicidad y acudir a adultos de confianza protege la dignidad e integridad de la compañera.",
+              retryMsg: "Difundir o callar ante el acoso y las amenazas agrava el daño. Elige la respuesta protectora."
+            }
+          ],
+          reflections: [
+            "Si observas una situación de bullying o ciberbullying, ¿qué responsabilidad tienes como testigo?",
+            "¿Por qué es importante no culpar a quien reporta una situación de violencia o amenaza?"
+          ]
+        },
+        {
+          num: 3,
+          title: "Mis acciones tienen consecuencias",
+          topic: "Medidas correctivas, sanciones y protocolo institucional",
+          badgeName: "🏅 Constructor de acuerdos",
+          badgeDesc: "Distingues medidas correctivas y sancionadoras y comprendes el protocolo de actuación institucional.",
+          scene: "Tras un incidente en 4.º de secundaria, algunos estudiantes piensan que las decisiones del colegio son arbitrarias o que corregir significa humillar. Otros se preguntan qué pasos sigue la institución.",
+          problem: "Desconocer el protocolo y confundir una medida formativa con una sanción formal impide valorar la reparación del daño.",
+          mission: "Ordena las 5 etapas del protocolo institucional y diferencia con claridad las medidas correctivas de las medidas sancionadoras.",
+          videoId: "v3",
+          bodyHtml: `
+            <p>Ante cualquier situación que afecte la convivencia, la I.E. N.° 0148 sigue un <span class="glossary-term" data-term="Protocolo">protocolo</span> institucional ordenado en 5 etapas:</p>
+            <ol style="margin: 0.45rem 0 0.75rem; padding-left: 1.35rem;">
+              <li><strong>Identificación e intervención inicial.</strong></li>
+              <li><strong>Registro de la situación.</strong></li>
+              <li><strong>Comunicación o reporte correspondiente.</strong></li>
+              <li><strong>Aplicación del procedimiento institucional.</strong></li>
+              <li><strong>Acompañamiento y seguimiento.</strong></li>
+            </ol>
+            <table class="compare-table" aria-label="Diferencia entre medida correctiva y medida sancionadora">
+              <thead>
+                <tr>
+                  <th><span class="glossary-term" data-term="Medida correctiva">Medida correctiva</span></th>
+                  <th><span class="glossary-term" data-term="Medida sancionadora">Medida sancionadora</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Acción formativa para modificar la conducta, promover reflexión, <span class="glossary-term" data-term="Reparación del daño">reparación del daño</span>, amonestación verbal o acciones de responsabilidad sin humillar.</td>
+                  <td>Consecuencia formal establecida por la institución ante determinadas faltas siguiendo sus disposiciones (considerando gravedad, <span class="glossary-term" data-term="Reincidencia">reincidencia</span>, <span class="glossary-term" data-term="Nota de conducta">nota de conducta</span> y restricciones o separaciones temporales cuando corresponda).</td>
+                </tr>
+              </tbody>
+            </table>
+          `,
+          activities: [
+            {
+              id: "c3_a1",
+              type: "Ordenamiento de protocolo",
+              prompt: "1. Ordena las 5 etapas del protocolo institucional ante un incidente (usa ↑ y ↓):",
+              orderItems: [
+                "Registro de la situación",
+                "Identificación e intervención inicial",
+                "Aplicación del procedimiento institucional",
+                "Comunicación o reporte correspondiente",
+                "Acompañamiento y seguimiento"
+              ],
+              correctOrder: [
+                "Identificación e intervención inicial",
+                "Registro de la situación",
+                "Comunicación o reporte correspondiente",
+                "Aplicación del procedimiento institucional",
+                "Acompañamiento y seguimiento"
+              ],
+              okMsg: "¡Excelente! El protocolo comienza con la identificación e intervención inicial y culmina con el acompañamiento y seguimiento.",
+              retryMsg: "Revisa la secuencia: 1) Identificación e intervención, 2) Registro, 3) Comunicación/reporte, 4) Procedimiento institucional, 5) Acompañamiento y seguimiento."
+            },
+            {
+              id: "c3_a2",
+              type: "Medida correctiva vs. sancionadora",
+              prompt: "2. ¿Qué distingue principalmente a una medida correctiva de una medida sancionadora?",
+              options: [
+                { text: "La medida correctiva tiene finalidad formativa y busca reparar el daño; la sancionadora es una consecuencia formal prevista por la institución según procedimiento.", correct: true },
+                { text: "Ambas sirven únicamente para castigar sin escuchar al estudiante.", correct: false },
+                { text: "La medida correctiva ignora las normas institucionales.", correct: false }
+              ],
+              okMsg: "¡Muy bien! Comprender ambas dimensiones demuestra madurez y conocimiento de las normas de tu colegio.",
+              retryMsg: "Recuerda: corregir forma y repara; sancionar aplica consecuencias formales establecidas ante faltas. Inténtalo de nuevo."
+            },
+            {
+              id: "c3_a3",
+              type: "Reparación del daño",
+              prompt: "3. Un estudiante rayó una carpeta del salón. Además de reflexionar sobre su acto, ¿qué acción corresponde a la reparación del daño?",
+              options: [
+                { text: "Limpiar o restaurar la carpeta afectada y comprometerse a cuidar el mobiliario escolar.", correct: true },
+                { text: "Culpar a otro compañero para evitar asumir responsabilidad.", correct: false },
+                { text: "Dejarla dañada porque 'nadie la revisa'.", correct: false }
+              ],
+              okMsg: "¡Correcto! La reparación del daño conecta nuestras decisiones con la responsabilidad real hacia los bienes comunes.",
+              retryMsg: "La reparación del daño consiste en enmendar directamente el perjuicio causado. Vuelve a intentarlo."
+            }
+          ],
+          reflections: [
+            "¿Por qué corregir una conducta no significa humillar a quien cometió el error?",
+            "¿Qué importancia tiene el acompañamiento y seguimiento para evitar la reincidencia?"
+          ]
+        },
+        {
+          num: 4,
+          title: "Yo decido, yo me responsabilizo",
+          topic: "Casos prácticos integradores, toma de decisiones, familia y compromiso personal",
+          badgeName: "🏅 Compromiso cumplido",
+          badgeDesc: "Tomas decisiones responsables frente a la presión grupal y asumes tu compromiso personal de convivencia.",
+          scene: "En la hora de salida del pabellón de 4.º de secundaria, un grupo anima a quedarse en el patio tras el timbre, alguien intenta grabar una discusión en el aula para subirla a redes y corresponde luego restablecer el orden y el respeto.",
+          problem: "En la vida real varios dilemas ocurren juntos: presión de grupo, uso inadecuado de tecnología y necesidad de asumir consecuencias con apoyo de la familia y el colegio.",
+          mission: "Resuelve los casos prácticos integradores, reflexiona sobre tu rol y redacta tu Compromiso Personal de Convivencia para obtener tu diploma.",
+          videoId: null,
+          bodyHtml: `
+            <p>La convivencia democrática en la I.E. N.° 0148 se construye cuando cada estudiante decide actuar con <span class="glossary-term" data-term="Responsabilidad">responsabilidad</span>, dialoga con su familia y respeta los acuerdos del colegio.</p>
+            <p>Frente a la presión de grupo o el mal uso de las redes, elegir el <span class="glossary-term" data-term="Respeto">respeto</span>, proteger la <span class="glossary-term" data-term="Integridad">integridad</span> de los demás y practicar la <span class="glossary-term" data-term="Reparación del daño">reparación del daño</span> transforma el ambiente del salón.</p>
+            <p>Al completar estos casos prácticos, pasarás directamente a redactar tu <span class="glossary-term" data-term="Compromiso">compromiso</span> personal y generar tu reconocimiento final.</p>
+          `,
+          activities: [
+            {
+              id: "c4_a1",
+              type: "Caso práctico 1 · Presión de grupo",
+              prompt: "1. Al sonar el timbre tras el recreo, tus amigos te dicen que se queden conversando en el patio y entren 15 minutos tarde. ¿Qué decides?",
+              options: [
+                { text: "Entrar puntual al aula y animar con respeto a tus compañeros a cumplir el horario.", correct: true },
+                { text: "Quedarte afuera por presión grupal aunque sabes que incumples la norma.", correct: false },
+                { text: "Burlarte de quienes sí entran a tiempo.", correct: false }
+              ],
+              okMsg: "¡Excelente decisión! Mantienes tu autonomía frente a la presión grupal y respetas el tiempo de aprendizaje.",
+              retryMsg: "Evalúa las consecuencias de ceder a la presión grupal frente a actuar con autonomía. Inténtalo de nuevo."
+            },
+            {
+              id: "c4_a2",
+              type: "Caso práctico 2 · Tecnología y conflicto",
+              prompt: "2. Dos compañeros discuten en el aula y alguien saca su celular para grabar y subir el video a redes. ¿Qué acción responsable tomas?",
+              options: [
+                { text: "No grabar ni difundir, pedir que detengan la grabación y avisar al docente o tutora si el conflicto continúa.", correct: true },
+                { text: "Grabar desde otro ángulo para tener más vistas en el chat.", correct: false },
+                { text: "Alentar la discusión para que no se detenga.", correct: false }
+              ],
+              okMsg: "¡Muy bien! Proteges la dignidad y privacidad de tus compañeros y evitas que el conflicto escale en redes.",
+              retryMsg: "Grabar y difundir conflictos vulnera la intimidad y agrava el problema. Elige la respuesta protectora."
+            },
+            {
+              id: "c4_a3",
+              type: "Caso práctico 3 · Alianza familia y colegio",
+              prompt: "3. ¿Qué actitud consolida una convivencia segura entre tú, tu familia y la I.E. 0148?",
+              options: [
+                { text: "Comunicar con honestidad lo que ocurre, cumplir acuerdos en casa y colegio, y reparar mis errores cuando me equivoco.", correct: true },
+                { text: "Ocultar los problemas en casa y repetir las mismas faltas en el aula.", correct: false },
+                { text: "Esperar que solo la dirección resuelva la convivencia del salón.", correct: false }
+              ],
+              okMsg: "¡Perfecto! La responsabilidad personal unida a la comunicación con la familia y el colegio transforma la convivencia.",
+              retryMsg: "Piensa en cómo tu compromiso personal y el apoyo de tu familia fortalecen la convivencia escolar."
+            }
+          ],
+          reflections: [
+            "¿Qué decisión concreta tomarás esta semana para mejorar la convivencia en tu salón de 4.º de secundaria?",
+            "¿Cómo puedes involucrar a tu familia en el cumplimiento de tus compromisos escolares?"
+          ]
+        }
+      ];
+
+      // ============================================================
+      // ESTADO PERSISTENTE (LOCALSTORAGE)
+      // ============================================================
+      const defaultState = () => ({
+        student: { nombres: "", apellidos: "", gradoSec: "4.º de secundaria" },
+        screen: "welcome",
+        activeChapter: 1,
+        points: 0,
+        stars: 0,
+        completedChapters: [],
+        activityResults: {},
+        reflections: {},
+        highlights: {},
+        commitment: null,
+        prefs: {
+          theme: "light",
+          fontScale: 1,
+          sound: true,
+          highlightColor: "yellow"
+        }
+      });
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed, {
+            student: Object.assign(defaultState().student, parsed.student || {}),
+            prefs: Object.assign(defaultState().prefs, parsed.prefs || {})
+          });
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignorar errores de cuota si ocurre
+        }
+      }
+
+      // ============================================================
+      // SONIDOS SINTÉTICOS (WEB AUDIO API)
+      // ============================================================
+      let audioCtx = null;
+      function playTone(type) {
+        if (!state.prefs.sound) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === "correct") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.09);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now); osc.stop(now + 0.26);
+          } else if (type === "retry") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.setValueAtTime(260, now + 0.1);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now); osc.stop(now + 0.23);
+          } else if (type === "badge") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(783.99, now + 0.1);
+            osc.frequency.setValueAtTime(1046.5, now + 0.2);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+            osc.start(now); osc.stop(now + 0.39);
+          } else if (type === "unlock") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(587.33, now + 0.1);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now); osc.stop(now + 0.25);
+          }
+        } catch (e) {}
+      }
+
+      // ============================================================
+      // UTILIDADES DE INTERFAZ
+      // ============================================================
+      function mountEscudo(slotId, size) {
+        const slot = document.getElementById(slotId);
+        const tpl = document.getElementById("tpl-escudo");
+        if (!slot || !tpl) return;
+        slot.innerHTML = "";
+        const clone = tpl.content.cloneNode(true);
+        const svg = clone.querySelector("svg");
+        if (svg && size) {
+          svg.setAttribute("width", size);
+          svg.setAttribute("height", Math.round(size * (262 / 220)));
+        }
+        slot.appendChild(clone);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function fullStudentName() {
+        return `${state.student.nombres || ""} ${state.student.apellidos || ""}`.trim();
+      }
+
+      function hasStudentName() {
+        return Boolean((state.student.nombres || "").trim() && (state.student.apellidos || "").trim());
+      }
+
+      function addReward(pts, stars) {
+        state.points += pts;
+        state.stars += stars;
+        saveState();
+        updateHUD();
+      }
+
+      function updateHUD() {
+        const name = hasStudentName() ? state.student.nombres.trim() : "Invitado/a";
+        document.getElementById("hudStudent").textContent = name;
+        document.getElementById("hudStars").textContent = state.stars;
+        document.getElementById("hudPoints").textContent = state.points;
+        document.getElementById("hudChapters").textContent = state.completedChapters.length;
+
+        const pct = Math.round((state.completedChapters.length / 4) * 100);
+        document.getElementById("progressBar").style.width = `${pct}%`;
+        document.getElementById("progressLabel").textContent = `Progreso general: ${pct}%`;
+
+        let loc = "Inicio";
+        if (state.screen === "map") loc = "Mapa de aventura";
+        else if (state.screen === "chapter") loc = `Capítulo ${state.activeChapter} de 4`;
+        else if (state.screen === "commitment") loc = "Compromiso y Diploma";
+        document.getElementById("currentLocationLabel").textContent = loc;
+
+        const allDone = state.completedChapters.length === 4;
+        const btnCommit = document.getElementById("btnGoCommitment");
+        if (btnCommit) btnCommit.disabled = !allDone;
+      }
+
+      function applyPreferences() {
+        document.documentElement.setAttribute("data-theme", state.prefs.theme);
+        document.documentElement.style.setProperty("--font-scale", String(state.prefs.fontScale));
+        const btnTheme = document.getElementById("btnTheme");
+        if (btnTheme) {
+          btnTheme.textContent = state.prefs.theme === "dark" ? "☀️" : "🌙";
+          btnTheme.setAttribute("aria-pressed", String(state.prefs.theme === "dark"));
+        }
+        const btnSound = document.getElementById("btnSound");
+        if (btnSound) {
+          btnSound.textContent = state.prefs.sound ? "🔊" : "🔇";
+          btnSound.setAttribute("aria-pressed", String(state.prefs.sound));
+        }
+      }
+
+      function showScreen(screenName) {
+        if (screenName !== "welcome" && !hasStudentName()) {
+          showToast("Primero ingresa tus nombres y apellidos para iniciar.");
+          screenName = "welcome";
+        }
+        state.screen = screenName;
+        saveState();
+
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+        const target = document.getElementById(`screen-${screenName}`);
+        if (target) target.classList.add("active");
+
+        if (screenName === "map") renderMap();
+        else if (screenName === "chapter") renderChapter(state.activeChapter);
+        else if (screenName === "commitment") renderCommitmentScreen();
+
+        updateHUD();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ============================================================
+      // MAPA Y LOGROS
+      // ============================================================
+      function isChapterUnlocked(num) {
+        if (num === 1) return true;
+        return state.completedChapters.includes(num - 1) || state.completedChapters.includes(num);
+      }
+
+      function renderMap() {
+        document.getElementById("greetName").textContent = state.student.nombres.trim() || "estudiante";
+        const grid = document.getElementById("chaptersGrid");
+        grid.innerHTML = "";
+
+        CHAPTERS.forEach((ch) => {
+          const unlocked = isChapterUnlocked(ch.num);
+          const done = state.completedChapters.includes(ch.num);
+
+          const card = document.createElement("article");
+          card.className = `chapter-card ${done ? "completed" : ""} ${!unlocked ? "locked" : ""}`;
+
+          let badgeHtml = `<span class="status-badge status-lock">🔒 Pendiente</span>`;
+          if (done) badgeHtml = `<span class="status-badge status-done">✓ Completado</span>`;
+          else if (unlocked) badgeHtml = `<span class="status-badge status-open">▶ Disponible</span>`;
+
+          card.innerHTML = `
+            <div>
+              <div class="chapter-top">
+                <span class="chapter-num">Capítulo ${ch.num}</span>
+                ${badgeHtml}
+              </div>
+              <h3>${ch.title}</h3>
+              <p>${ch.topic}</p>
+            </div>
+            <div>
+              <button type="button" class="btn ${done ? "btn-outline" : "btn-secondary"} btn-sm" ${unlocked ? "" : "disabled"}>
+                ${done ? "Revisar capítulo" : unlocked ? "Entrar al capítulo →" : "Completa el capítulo anterior"}
+              </button>
+            </div>
+          `;
+
+          const btn = card.querySelector("button");
+          if (unlocked) {
+            btn.addEventListener("click", () => {
+              state.activeChapter = ch.num;
+              saveState();
+              showScreen("chapter");
+            });
+          }
+
+          grid.appendChild(card);
+        });
+
+        renderBadges();
+      }
+
+      function renderBadges() {
+        const box = document.getElementById("badgesGrid");
+        box.innerHTML = "";
+        CHAPTERS.forEach((ch) => {
+          const earned = state.completedChapters.includes(ch.num);
+          const el = document.createElement("div");
+          el.className = `badge-item ${earned ? "unlocked" : ""}`;
+          el.innerHTML = `
+            <div style="font-weight: 800; font-size: 0.92rem;">${ch.badgeName}</div>
+            <div style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.25rem;">${ch.badgeDesc}</div>
+            <div style="font-size: 0.74rem; font-weight: 700; margin-top: 0.4rem; color: ${earned ? "var(--verde)" : "var(--ink-muted)"};">
+              ${earned ? "Desbloqueado" : "Por desbloquear"}
+            </div>
+          `;
+          box.appendChild(el);
+        });
+      }
+
+      // ============================================================
+      // RENDERIZADO DE CAPÍTULO, VIDEO, RESALTADOR Y ACTIVIDADES
+      // ============================================================
+      function renderVideoBlock(videoId) {
+        if (!videoId || !VIDEOS[videoId]) return "";
+        const v = VIDEOS[videoId];
+        return `
+          <div class="video-card" data-video-id="${v.id}">
+            <div class="activity-tag">Mirando y reflexionando: la convivencia en nuestra vida escolar</div>
+            <div class="video-prompt">
+              <strong>Pregunta antes de ver:</strong> ${v.preQuestion}
+            </div>
+            <h4 style="margin: 0.25rem 0; color: var(--azul);">${v.title}</h4>
+            <div style="font-size: 0.82rem; color: var(--ink-muted);">${v.channel}</div>
+            <p style="margin: 0.45rem 0; font-size: 0.9rem;">${v.desc}</p>
+
+            <div class="video-frame-wrap" id="vwrap-${v.id}">
+              <div class="video-thumb-overlay" id="voverlay-${v.id}" style="background-image: url('${v.thumb}');">
+                <div style="font-weight: 700; font-size: 0.92rem; max-width: 420px;">
+                  Reproducción manual sin sonido automático. Usa los botones inferiores o abre en YouTube si el reproductor no carga.
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-vaction="play" data-vid="${v.id}">▶ Reproducir video</button>
+              </div>
+            </div>
+
+            <div class="video-controls">
+              <button type="button" class="btn btn-secondary btn-sm" data-vaction="play" data-vid="${v.id}">▶ Reproducir</button>
+              <button type="button" class="btn btn-outline btn-sm" data-vaction="pause" data-vid="${v.id}">⏸ Pausar</button>
+              <button type="button" class="btn btn-outline btn-sm" data-vaction="replay" data-vid="${v.id}">↻ Volver a visualizar</button>
+              <a class="btn btn-outline btn-sm" href="${v.url}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">↗ Abrir en YouTube</a>
+            </div>
+
+            <div style="margin-top: 0.85rem; padding-top: 0.7rem; border-top: 1px solid var(--border); font-size: 0.9rem;">
+              <strong>Pregunta después de ver:</strong> ${v.postQuestion}
+            </div>
+          </div>
+        `;
+      }
+
+      function bindVideoControls(container) {
+        container.querySelectorAll("[data-vaction]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const action = btn.getAttribute("data-vaction");
+            const vid = btn.getAttribute("data-vid");
+            const v = VIDEOS[vid];
+            const wrap = document.getElementById(`vwrap-${vid}`);
+            if (!v || !wrap) return;
+
+            if (action === "play" || action === "replay") {
+              wrap.innerHTML = `
+                <iframe
+                  src="https://www.youtube.com/embed/${v.youtubeId}?autoplay=1&rel=0&modestbranding=1"
+                  title="${v.title}"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              `;
+            } else if (action === "pause") {
+              wrap.innerHTML = `
+                <div class="video-thumb-overlay" style="background-image: url('${v.thumb}');">
+                  <div style="font-weight: 700;">Video en pausa</div>
+                  <button type="button" class="btn btn-secondary btn-sm" data-vaction="play" data-vid="${v.id}">▶ Reanudar</button>
+                </div>
+              `;
+              bindVideoControls(wrap);
+            }
+          });
+        });
+      }
+
+      function renderChapter(chNum) {
+        const ch = CHAPTERS.find((c) => c.num === chNum) || CHAPTERS[0];
+        state.activeChapter = ch.num;
+        saveState();
+
+        const container = document.getElementById("chapterContent");
+        const orderMap = {};
+
+        let activitiesHtml = "";
+        ch.activities.forEach((act) => {
+          const prev = state.activityResults[act.id];
+          const isOk = prev && prev.correct;
+
+          if (act.orderItems) {
+            const currentOrder = (prev && Array.isArray(prev.order)) ? [...prev.order] : [...act.orderItems];
+            orderMap[act.id] = currentOrder;
+
+            const rowsHtml = currentOrder.map((itemText, idx) => `
+              <div class="order-item" data-idx="${idx}">
+                <span><strong>${idx + 1}.</strong> ${itemText}</span>
+                <div class="order-arrows">
+                  <button type="button" class="btn-icon" data-move="${act.id}" data-dir="-1" data-pos="${idx}" title="Subir paso" ${idx === 0 ? "disabled" : ""}>↑</button>
+                  <button type="button" class="btn-icon" data-move="${act.id}" data-dir="1" data-pos="${idx}" title="Bajar paso" ${idx === currentOrder.length - 1 ? "disabled" : ""}>↓</button>
+                </div>
+              </div>
+            `).join("");
+
+            activitiesHtml += `
+              <div class="activity-card" id="act-${act.id}">
+                <div class="activity-tag">${act.type}</div>
+                <p style="font-weight: 600; margin: 0.2rem 0 0.6rem;">${act.prompt}</p>
+                <div class="order-list" id="orderlist-${act.id}">${rowsHtml}</div>
+                <button type="button" class="btn btn-secondary btn-sm" data-check-order="${act.id}">Verificar orden</button>
+                <div class="feedback-box ${prev ? (isOk ? "show ok" : "show retry") : ""}" id="fb-${act.id}">
+                  ${prev ? (isOk ? act.okMsg : act.retryMsg) : ""}
+                </div>
+              </div>
+            `;
+          } else {
+            const optsHtml = act.options.map((opt, idx) => {
+              let cls = "option-btn";
+              if (prev && prev.selectedIdx === idx) {
+                cls += opt.correct ? " correct" : " wrong";
+              }
+              return `<button type="button" class="${cls}" data-act="${act.id}" data-opt="${idx}">${opt.text}</button>`;
+            }).join("");
+
+            activitiesHtml += `
+              <div class="activity-card" id="act-${act.id}">
+                <div class="activity-tag">${act.type}</div>
+                <p style="font-weight: 600; margin: 0.2rem 0 0.5rem;">${act.prompt}</p>
+                <div class="options-list">${optsHtml}</div>
+                <div class="feedback-box ${prev ? (isOk ? "show ok" : "show retry") : ""}" id="fb-${act.id}">
+                  ${prev ? (isOk ? act.okMsg : act.retryMsg) : ""}
+                </div>
+              </div>
+            `;
+          }
+        });
+
+        const reflHtml = ch.reflections.map((q, i) => {
+          const key = `c${ch.num}_r${i}`;
+          const val = state.reflections[key] || "";
+          return `
+            <div class="field" style="margin-bottom: 0.75rem;">
+              <label for="refl-${key}">${i + 1}. ${q}</label>
+              <textarea id="refl-${key}" data-refl-key="${key}" placeholder="Escribe tu reflexión breve aquí...">${val}</textarea>
+            </div>
+          `;
+        }).join("");
+
+        const isCompleted = state.completedChapters.includes(ch.num);
+
+        container.innerHTML = `
+          <div class="chapter-top">
+            <span class="chapter-num">Capítulo ${ch.num} de 4</span>
+            <span class="status-badge ${isCompleted ? "status-done" : "status-open"}">
+              ${isCompleted ? "✓ Capítulo completado" : "En progreso"}
+            </span>
+          </div>
+          <h2 style="margin: 0.5rem 0 0.25rem; font-size: 1.45rem; color: var(--azul);">${ch.title}</h2>
+          <div style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 0.75rem;">Tema: ${ch.topic}</div>
+
+          <div class="scene-box">
+            <div class="scene-label">Escena cotidiana</div>
+            <p style="margin: 0;">${ch.scene}</p>
+            <p style="margin: 0.55rem 0 0;"><strong>Situación / dilema:</strong> ${ch.problem}</p>
+          </div>
+
+          <div class="mission-box">
+            <div class="mission-label">Tu misión en este capítulo</div>
+            <p style="margin: 0; font-size: 0.93rem;">${ch.mission}</p>
+          </div>
+
+          ${ch.num === 1 ? renderVideoBlock(ch.videoId) : ""}
+
+          <div class="highlighter-bar no-print" aria-label="Herramienta de resaltado de lectura">
+            <strong>Resaltador:</strong>
+            <button type="button" class="hl-btn ${state.prefs.highlightColor === "yellow" ? "active" : ""}" data-hlcolor="yellow">
+              <span class="hl-dot yellow"></span> Amarillo (Idea / norma)
+            </button>
+            <button type="button" class="hl-btn ${state.prefs.highlightColor === "green" ? "active" : ""}" data-hlcolor="green">
+              <span class="hl-dot green"></span> Verde (Concepto)
+            </button>
+            <button type="button" class="hl-btn ${state.prefs.highlightColor === "blue" ? "active" : ""}" data-hlcolor="blue">
+              <span class="hl-dot blue"></span> Azul (Duda)
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearHighlights">Quitar resaltados</button>
+            <span style="font-size: 0.78rem; color: var(--ink-muted);">Selecciona texto del relato y suelta para resaltar · Haz clic en palabras resaltadas en dorado para ver el glosario.</span>
+          </div>
+
+          <div id="readingArea-${ch.num}" class="reading-area">
+            ${ch.bodyHtml}
+          </div>
+
+          ${ch.num !== 1 && ch.videoId ? renderVideoBlock(ch.videoId) : ""}
+
+          <h3 style="margin-top: 1.4rem; color: var(--azul);">Actividades interactivas</h3>
+          ${activitiesHtml}
+
+          <div class="activity-card" style="background: var(--surface-alt);">
+            <div class="activity-tag">Preguntas de reflexión</div>
+            <p style="margin: 0.2rem 0 0.75rem; font-size: 0.9rem; color: var(--ink-muted);">Responde con tus propias palabras para fortalecer tu criterio personal:</p>
+            ${reflHtml}
+          </div>
+
+          <div class="chapter-nav">
+            <button type="button" class="btn btn-outline" id="btnPrevCh" ${ch.num === 1 ? "disabled" : ""}>← Capítulo anterior</button>
+            <button type="button" class="btn btn-outline" id="btnMapCh">🗺️ Mapa de la aventura</button>
+            <button type="button" class="btn btn-primary" id="btnCompleteCh">
+              ${isCompleted ? "Guardar reflexión y avanzar →" : "Completar capítulo (+2 ⭐) →"}
+            </button>
+          </div>
+        `;
+
+        // Activar glosario en palabras clave
+        container.querySelectorAll(".glossary-term").forEach((el) => {
+          el.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const term = el.getAttribute("data-term");
+            openGlossary(term);
+          });
+        });
+
+        // Activar videos
+        bindVideoControls(container);
+
+        // Activar resaltador
+        const readingArea = document.getElementById(`readingArea-${ch.num}`);
+        restoreHighlights(readingArea, ch.num);
+
+        container.querySelectorAll("[data-hlcolor]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.prefs.highlightColor = btn.getAttribute("data-hlcolor");
+            saveState();
+            container.querySelectorAll("[data-hlcolor]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            showToast("Color de resaltado seleccionado. Selecciona un texto del relato.");
+          });
+        });
+
+        document.getElementById("btnClearHighlights").addEventListener("click", () => {
+          delete state.highlights[ch.num];
+          saveState();
+          readingArea.innerHTML = ch.bodyHtml;
+          readingArea.querySelectorAll(".glossary-term").forEach((el) => {
+            el.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              openGlossary(el.getAttribute("data-term"));
+            });
+          });
+          showToast("Resaltados eliminados en este capítulo.");
+        });
+
+        readingArea.addEventListener("mouseup", () => {
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed) return;
+          const range = sel.getRangeAt(0);
+          if (!readingArea.contains(range.commonAncestorContainer)) return;
+          const selectedText = sel.toString().trim();
+          if (selectedText.length < 3) return;
+
+          try {
+            const mark = document.createElement("mark");
+            mark.className = `hl-${state.prefs.highlightColor}`;
+            range.surroundContents(mark);
+            sel.removeAllRanges();
+            saveHighlights(readingArea, ch.num);
+            playTone("unlock");
+          } catch (e) {
+            showToast("Selecciona un fragmento dentro de un mismo párrafo para resaltarlo.");
+          }
+        });
+
+        // Activar opciones múltiples
+        container.querySelectorAll(".option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const actId = btn.getAttribute("data-act");
+            const optIdx = Number(btn.getAttribute("data-opt"));
+            const act = ch.activities.find((a) => a.id === actId);
+            if (!act) return;
+            const chosen = act.options[optIdx];
+            const firstTimeOk = !(state.activityResults[actId] && state.activityResults[actId].correct);
+
+            state.activityResults[actId] = {
+              selectedIdx: optIdx,
+              correct: Boolean(chosen.correct)
+            };
+
+            container.querySelectorAll(`.option-btn[data-act="${actId}"]`).forEach((b, i) => {
+              b.classList.remove("selected", "correct", "wrong");
+              if (i === optIdx) {
+                b.classList.add("selected", chosen.correct ? "correct" : "wrong");
+              }
+            });
+
+            const fb = document.getElementById(`fb-${actId}`);
+            fb.className = `feedback-box show ${chosen.correct ? "ok" : "retry"}`;
+            fb.textContent = chosen.correct ? act.okMsg : act.retryMsg;
+
+            if (chosen.correct) {
+              if (firstTimeOk) addReward(15, 1);
+              playTone("correct");
+            } else {
+              playTone("retry");
+            }
+            saveState();
+          });
+        });
+
+        // Activar ordenamiento de pasos
+        container.querySelectorAll("[data-move]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const actId = btn.getAttribute("data-move");
+            const dir = Number(btn.getAttribute("data-dir"));
+            const pos = Number(btn.getAttribute("data-pos"));
+            const arr = orderMap[actId];
+            const targetPos = pos + dir;
+            if (!arr || targetPos < 0 || targetPos >= arr.length) return;
+            const tmp = arr[pos];
+            arr[pos] = arr[targetPos];
+            arr[targetPos] = tmp;
+            state.activityResults[actId] = Object.assign({}, state.activityResults[actId], { order: [...arr] });
+            saveState();
+            renderChapter(ch.num);
+          });
+        });
+
+        container.querySelectorAll("[data-check-order]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const actId = btn.getAttribute("data-check-order");
+            const act = ch.activities.find((a) => a.id === actId);
+            const current = orderMap[actId] || [];
+            const isExact = JSON.stringify(current) === JSON.stringify(act.correctOrder);
+            const firstTimeOk = !(state.activityResults[actId] && state.activityResults[actId].correct);
+
+            state.activityResults[actId] = { order: [...current], correct: isExact };
+            const fb = document.getElementById(`fb-${actId}`);
+            fb.className = `feedback-box show ${isExact ? "ok" : "retry"}`;
+            fb.textContent = isExact ? act.okMsg : act.retryMsg;
+
+            if (isExact) {
+              if (firstTimeOk) addReward(20, 1);
+              playTone("correct");
+            } else {
+              playTone("retry");
+            }
+            saveState();
+          });
+        });
+
+        // Guardar reflexiones al escribir
+        container.querySelectorAll("[data-refl-key]").forEach((ta) => {
+          ta.addEventListener("input", () => {
+            state.reflections[ta.getAttribute("data-refl-key")] = ta.value;
+            saveState();
+          });
+        });
+
+        // Navegación del capítulo
+        document.getElementById("btnPrevCh").addEventListener("click", () => {
+          state.activeChapter = Math.max(1, ch.num - 1);
+          saveState();
+          renderChapter(state.activeChapter);
+        });
+
+        document.getElementById("btnMapCh").addEventListener("click", () => showScreen("map"));
+
+        document.getElementById("btnCompleteCh").addEventListener("click", () => {
+          container.querySelectorAll("[data-refl-key]").forEach((ta) => {
+            state.reflections[ta.getAttribute("data-refl-key")] = ta.value.trim();
+          });
+
+          const answeredCount = ch.activities.filter((a) => state.activityResults[a.id]).length;
+          if (answeredCount < ch.activities.length) {
+            playTone("retry");
+            showToast("Responde las actividades del capítulo antes de completarlo.");
+            return;
+          }
+
+          if (!state.completedChapters.includes(ch.num)) {
+            state.completedChapters.push(ch.num);
+            addReward(25, 2);
+            playTone("badge");
+            showToast(`¡Capítulo ${ch.num} completado! Logro: ${ch.badgeName}`);
+          } else {
+            playTone("unlock");
+            saveState();
+          }
+
+          if (ch.num < 4) {
+            state.activeChapter = ch.num + 1;
+            saveState();
+            renderChapter(state.activeChapter);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            showScreen("commitment");
+          }
+        });
+      }
+
+      function saveHighlights(readingArea, chNum) {
+        const marks = [];
+        readingArea.querySelectorAll("mark[class^='hl-']").forEach((m) => {
+          const color = m.className.replace("hl-", "").trim();
+          const text = m.textContent;
+          if (text && text.length >= 2) marks.push({ color, text });
+        });
+        state.highlights[chNum] = marks;
+        saveState();
+      }
+
+      function restoreHighlights(readingArea, chNum) {
+        const marks = state.highlights[chNum];
+        if (!Array.isArray(marks) || marks.length === 0) return;
+        marks.forEach(({ color, text }) => {
+          const walker = document.createTreeWalker(readingArea, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement && (node.parentElement.tagName === "MARK" || node.parentElement.classList.contains("glossary-term"))) continue;
+            const idx = node.nodeValue.indexOf(text);
+            if (idx !== -1) {
+              const range = document.createRange();
+              range.setStart(node, idx);
+              range.setEnd(node, idx + text.length);
+              const mark = document.createElement("mark");
+              mark.className = `hl-${color}`;
+              range.surroundContents(mark);
+              break;
+            }
+          }
+        });
+      }
+
+      // ============================================================
+      // DESAFÍO FINAL: ¿QUÉ HARÍAS TÚ?
+      // ============================================================
+      function renderFinalChallenge() {
+        const box = document.getElementById("challengeContainer");
+        box.innerHTML = "";
+
+        FINAL_CHALLENGE_STEPS.forEach((st) => {
+          const savedAns = state.challengeAnswers[st.step];
+          const card = document.createElement("div");
+          card.className = "activity-card";
+          card.innerHTML = `
+            <div class="activity-tag">${st.situation}</div>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0.35rem 0 0.7rem;">
+              <strong>A quién afecta y consecuencias:</strong> ${st.affects}
+            </p>
+            <div class="options-list">
+              ${st.options.map((op, idx) => `
+                <button type="button" class="option-btn ${savedAns && savedAns.idx === idx ? "selected correct" : ""}" data-fstep="${st.step}" data-fopt="${idx}">
+                  ${op.text}
+                </button>
+              `).join("")}
+            </div>
+            <div class="feedback-box ${savedAns ? "show ok" : ""}" id="ffb-${st.step}">
+              ${savedAns ? savedAns.feedback : ""}
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll("[data-fstep]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const stepNum = Number(btn.getAttribute("data-fstep"));
+            const optIdx = Number(btn.getAttribute("data-fopt"));
+            const stepObj = FINAL_CHALLENGE_STEPS.find((s) => s.step === stepNum);
+            const chosen = stepObj.options[optIdx];
+            const alreadyAnswered = Boolean(state.challengeAnswers[stepNum]);
+
+            state.challengeAnswers[stepNum] = {
+              idx: optIdx,
+              points: chosen.points,
+              stars: chosen.stars,
+              feedback: chosen.feedback
+            };
+
+            if (!alreadyAnswered) {
+              addReward(chosen.points, chosen.stars);
+            }
+
+            playTone(chosen.points >= 25 ? "correct" : "retry");
+            saveState();
+            renderFinalChallenge();
+          });
+        });
+
+        const allAnswered = FINAL_CHALLENGE_STEPS.every((s) => Boolean(state.challengeAnswers[s.step]));
+        const btnNext = document.getElementById("btnToCommitmentFromChallenge");
+        btnNext.disabled = !allAnswered;
+
+        if (allAnswered) {
+          state.challengeCompleted = true;
+          saveState();
+          const totalPts = FINAL_CHALLENGE_STEPS.reduce((acc, s) => acc + (state.challengeAnswers[s.step]?.points || 0), 0);
+          const summary = document.createElement("div");
+          summary.className = "feedback-box show ok";
+          summary.innerHTML = `
+            <strong>Retroalimentación general del Desafío Final:</strong> Obtuviste <strong>${totalPts} puntos</strong> en la secuencia.
+            Recuerda que convivir con responsabilidad implica resistir la presión grupal que daña, proteger la dignidad y privacidad en entornos digitales y reparar con honestidad.
+          `;
+          box.appendChild(summary);
+        }
+      }
+
+      // ============================================================
+      // COMPROMISO PERSONAL Y DIPLOMA
+      // ============================================================
+      function renderCommitmentScreen() {
+        const c = state.commitment;
+        if (c) {
+          document.getElementById("cNorma").value = c.norma || "";
+          document.getElementById("cConducta").value = c.conducta || "";
+          document.getElementById("cAccion").value = c.accion || "";
+          document.getElementById("cViolencia").value = c.violencia || "";
+          document.getElementById("cReparar").value = c.reparar || "";
+          document.getElementById("cFrase").value = c.frase || "";
+          renderCommitmentPreview(c);
+          renderDiploma(c);
+        } else {
+          document.getElementById("commitmentCardPreview").style.display = "none";
+          document.getElementById("diplomaSection").style.display = "none";
+        }
+      }
+
+      function renderCommitmentPreview(c) {
+        const prev = document.getElementById("commitmentCardPreview");
+        prev.style.display = "block";
+        prev.innerHTML = `
+          <h3 style="margin: 0 0 0.5rem; color: var(--azul);">Tarjeta de Compromiso Personal · ${fullStudentName()}</h3>
+          <p style="margin: 0.3rem 0;"><strong>1. Norma a respetar:</strong> ${c.norma}</p>
+          <p style="margin: 0.3rem 0;"><strong>2. Conducta por mejorar:</strong> ${c.conducta}</p>
+          <p style="margin: 0.3rem 0;"><strong>3. Acción para evitar conflictos:</strong> ${c.accion}</p>
+          <p style="margin: 0.3rem 0;"><strong>4. Ante violencia o maltrato:</strong> ${c.violencia}</p>
+          <p style="margin: 0.3rem 0;"><strong>5. Cómo reparar mis errores:</strong> ${c.reparar}</p>
+          <p style="margin: 0.55rem 0 0; font-weight: 800; color: var(--rojo);">6. Mi frase de compromiso: "${c.frase}"</p>
+        `;
+      }
+
+      function renderDiploma(c) {
+        const allDone = state.completedChapters.length === 4;
+        const dip = document.getElementById("diplomaSection");
+        if (!hasStudentName() || !allDone || !c) {
+          dip.style.display = "none";
+          return;
+        }
+
+        mountEscudo("diplomaEscudoSlot", 84);
+        document.getElementById("dipStudentName").textContent = fullStudentName();
+        document.getElementById("dipGrade").textContent = state.student.gradoSec || "4.º de secundaria";
+        document.getElementById("dipChapters").textContent = `${state.completedChapters.length}/4`;
+        document.getElementById("dipStars").textContent = state.stars;
+        document.getElementById("dipPoints").textContent = state.points;
+        document.getElementById("dipFecha").textContent = new Date().toLocaleDateString("es-PE", {
+          day: "2-digit", month: "long", year: "numeric"
+        });
+        document.getElementById("dipCommitmentText").innerHTML = `
+          <strong>Frase:</strong> "${c.frase}" · <strong>Norma:</strong> ${c.norma} · <strong>Reparación:</strong> ${c.reparar}
+        `;
+        dip.style.display = "block";
+      }
+
+      // ============================================================
+      // MODAL DE GLOSARIO Y AUDIO TTS
+      // ============================================================
+      function openGlossary(termKey) {
+        const sel = document.getElementById("glSelect");
+        sel.innerHTML = Object.keys(GLOSSARY).map((k) => `<option value="${k}">${k}</option>`).join("");
+        const chosen = GLOSSARY[termKey] ? termKey : Object.keys(GLOSSARY)[0];
+        sel.value = chosen;
+        fillGlossaryModal(chosen);
+        document.getElementById("glossaryModal").classList.add("open");
+      }
+
+      function fillGlossaryModal(termKey) {
+        const entry = GLOSSARY[termKey];
+        if (!entry) return;
+        document.getElementById("glTitle").textContent = termKey;
+        document.getElementById("glDef").textContent = entry.def;
+        document.getElementById("glContext").textContent = entry.ctx;
+        document.getElementById("glExample").textContent = entry.ex;
+        document.getElementById("glTtsNote").textContent =
+          ("speechSynthesis" in window)
+            ? "Lectura de voz disponible mediante el navegador (español)."
+            : "Tu navegador no admite síntesis de voz; puedes leer la definición en pantalla.";
+      }
+
+      function speakGlossary() {
+        if (!("speechSynthesis" in window)) {
+          showToast("La síntesis de voz no está disponible en este equipo.");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const term = document.getElementById("glTitle").textContent;
+        const def = document.getElementById("glDef").textContent;
+        const ex = document.getElementById("glExample").textContent;
+        const utter = new SpeechSynthesisUtterance(`${term}. ${def} Ejemplo escolar: ${ex}`);
+        utter.lang = "es-PE";
+        utter.rate = 0.98;
+        window.speechSynthesis.speak(utter);
+      }
+
+      // ============================================================
+      // INICIALIZACIÓN Y EVENTOS GLOBALES
+      // ============================================================
+      function init() {
+        mountEscudo("headerEscudoSlot", 38);
+        mountEscudo("welcomeEscudoSlot", 112);
+        applyPreferences();
+        updateHUD();
+
+        if (hasStudentName()) {
+          document.getElementById("inpNombres").value = state.student.nombres;
+          document.getElementById("inpApellidos").value = state.student.apellidos;
+          document.getElementById("inpGradoSec").value = state.student.gradoSec || "4.º de secundaria";
+          const btnCont = document.getElementById("btnContinueSaved");
+          btnCont.style.display = "inline-flex";
+          btnCont.addEventListener("click", () => {
+            showScreen(state.screen === "welcome" ? "map" : state.screen);
+          });
+        }
+
+        document.getElementById("studentForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nombres = document.getElementById("inpNombres").value.trim();
+          const apellidos = document.getElementById("inpApellidos").value.trim();
+          const gradoSec = document.getElementById("inpGradoSec").value.trim() || "4.º de secundaria";
+          const errEl = document.getElementById("formError");
+
+          if (!nombres || !apellidos) {
+            errEl.textContent = "Por favor, ingresa tus nombres y apellidos para continuar.";
+            errEl.style.display = "block";
+            playTone("retry");
+            return;
+          }
+
+          errEl.style.display = "none";
+          state.student = { nombres, apellidos, gradoSec };
+          saveState();
+          playTone("unlock");
+          showScreen("map");
+        });
+
+        document.getElementById("btnHomeBrand").addEventListener("click", () => {
+          if (hasStudentName()) showScreen("map");
+          else showScreen("welcome");
+        });
+
+        document.getElementById("btnFontDec").addEventListener("click", () => {
+          state.prefs.fontScale = Math.max(0.85, Number((state.prefs.fontScale - 0.1).toFixed(2)));
+          saveState(); applyPreferences();
+        });
+        document.getElementById("btnFontReset").addEventListener("click", () => {
+          state.prefs.fontScale = 1;
+          saveState(); applyPreferences();
+        });
+        document.getElementById("btnFontInc").addEventListener("click", () => {
+          state.prefs.fontScale = Math.min(1.35, Number((state.prefs.fontScale + 0.1).toFixed(2)));
+          saveState(); applyPreferences();
+        });
+
+        document.getElementById("btnTheme").addEventListener("click", () => {
+          state.prefs.theme = state.prefs.theme === "light" ? "dark" : "light";
+          saveState(); applyPreferences();
+        });
+
+        document.getElementById("btnSound").addEventListener("click", () => {
+          state.prefs.sound = !state.prefs.sound;
+          saveState(); applyPreferences();
+          showToast(state.prefs.sound ? "Sonidos activados." : "Sonidos desactivados.");
+        });
+
+        document.getElementById("btnOpenGlossary").addEventListener("click", () => openGlossary("Convivencia escolar"));
+        document.getElementById("btnCloseGlossary").addEventListener("click", () => {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          document.getElementById("glossaryModal").classList.remove("open");
+        });
+        document.getElementById("glSelect").addEventListener("change", (e) => fillGlossaryModal(e.target.value));
+        document.getElementById("btnSpeakGlossary").addEventListener("click", speakGlossary);
+        document.getElementById("btnStopSpeak").addEventListener("click", () => {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        });
+
+        document.getElementById("btnGoCommitment").addEventListener("click", () => showScreen("commitment"));
+        document.getElementById("btnBackMapFromDiploma").addEventListener("click", () => showScreen("map"));
+
+        document.getElementById("btnResetAll").addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state = defaultState();
+          applyPreferences();
+          updateHUD();
+          showScreen("welcome");
+          showToast("Experiencia reiniciada.");
+        });
+
+        document.getElementById("commitmentForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById("commitmentError");
+
+          if (!hasStudentName()) {
+            errEl.textContent = "Falta registrar tu nombre completo en la pantalla inicial.";
+            errEl.style.display = "block";
+            return;
+          }
+          if (state.completedChapters.length < 4) {
+            errEl.textContent = "Completa los 4 capítulos antes de generar tu diploma final.";
+            errEl.style.display = "block";
+            return;
+          }
+
+          const c = {
+            norma: document.getElementById("cNorma").value.trim(),
+            conducta: document.getElementById("cConducta").value.trim(),
+            accion: document.getElementById("cAccion").value.trim(),
+            violencia: document.getElementById("cViolencia").value.trim(),
+            reparar: document.getElementById("cReparar").value.trim(),
+            frase: document.getElementById("cFrase").value.trim()
+          };
+
+          if (!c.norma || !c.conducta || !c.accion || !c.violencia || !c.reparar || !c.frase) {
+            errEl.textContent = "Completa los 6 campos de tu compromiso personal para generar el diploma.";
+            errEl.style.display = "block";
+            playTone("retry");
+            return;
+          }
+
+          errEl.style.display = "none";
+          const firstTimeCommit = !state.commitment;
+          state.commitment = c;
+          if (firstTimeCommit) addReward(30, 2);
+          else saveState();
+
+          playTone("badge");
+          renderCommitmentPreview(c);
+          renderDiploma(c);
+          showToast("¡Compromiso guardado y diploma generado!");
+        });
+
+        document.getElementById("btnPrintDiploma").addEventListener("click", () => {
+          window.print();
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
